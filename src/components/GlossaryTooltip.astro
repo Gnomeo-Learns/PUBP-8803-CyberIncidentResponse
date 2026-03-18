@@ -1,0 +1,56 @@
+---
+/**
+ * Client-side script that finds all <Term id="..."> elements in lesson content
+ * and attaches glossary tooltip behavior using data from glossary.json.
+ */
+import glossary from '../data/glossary.json';
+
+// Build a lookup map for the inline script
+const glossaryMap: Record<string, { term: string; fullName: string | null; definition: string }> = {};
+for (const entry of glossary) {
+  glossaryMap[entry.id] = {
+    term: entry.term,
+    fullName: entry.fullName,
+    definition: entry.definition,
+  };
+}
+---
+<script define:vars={{ glossaryMap }}>
+  function initTooltips() {
+    const terms = document.querySelectorAll('Term, term');
+    terms.forEach(el => {
+      const id = el.getAttribute('id');
+      if (!id || el.classList.contains('glossary-term')) return;
+
+      const entry = glossaryMap[id];
+      if (!entry) return;
+
+      // Replace <Term> with a styled span
+      const wrapper = document.createElement('span');
+      wrapper.className = 'glossary-term';
+      wrapper.setAttribute('tabindex', '0');
+      wrapper.setAttribute('role', 'button');
+      wrapper.setAttribute('aria-label', `Glossary term: ${entry.term}`);
+      wrapper.textContent = el.textContent || entry.term;
+
+      // Create tooltip
+      const tooltip = document.createElement('span');
+      tooltip.className = 'glossary-tooltip';
+      tooltip.setAttribute('role', 'tooltip');
+
+      let tooltipHTML = '';
+      if (entry.fullName) {
+        tooltipHTML += `<span class="tooltip-title">${entry.term} — ${entry.fullName}</span>`;
+      } else {
+        tooltipHTML += `<span class="tooltip-title">${entry.term}</span>`;
+      }
+      tooltipHTML += entry.definition;
+      tooltip.innerHTML = tooltipHTML;
+
+      wrapper.appendChild(tooltip);
+      el.replaceWith(wrapper);
+    });
+  }
+  initTooltips();
+  document.addEventListener('astro:after-swap', initTooltips);
+</script>

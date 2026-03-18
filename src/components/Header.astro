@@ -1,0 +1,116 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+const base = import.meta.env.BASE_URL;
+---
+<header class="site-header">
+  <div class="header-inner">
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <a href={`${base}`} class="logo">
+      <span class="logo-icon">IR</span>
+      <span class="logo-text">PUBP 8803: Cyber Incident Response</span>
+      <span class="logo-text-short">PUBP 8803</span>
+    </a>
+    <nav class="header-nav">
+      <a href={`${base}`}>Home</a>
+      <a href={`${base}lessons/1/`}>Lessons</a>
+      <a href={`${base}glossary/`}>Glossary</a>
+      <a href={`${base}resources/`}>Resources</a>
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background: var(--color-navy);
+    color: #fff;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 1.5em;
+    gap: 1.5em;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .logo:hover { color: var(--color-gold); }
+  .logo-icon {
+    background: var(--color-gold);
+    color: var(--color-navy);
+    font-weight: 800;
+    font-size: 0.85em;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .logo-text-short { display: none; }
+  .header-nav {
+    display: flex;
+    gap: 1.2em;
+    margin-left: auto;
+  }
+  .header-nav a {
+    color: #ccc;
+    font-size: 0.95em;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .header-nav a:hover { color: var(--color-gold); }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: 0.2s;
+  }
+
+  @media (max-width: 900px) {
+    .logo-text { display: none; }
+    .logo-text-short { display: inline; }
+  }
+  @media (max-width: 600px) {
+    .hamburger { display: flex; }
+    .header-nav { display: none; }
+    .header-inner { padding: 0 1em; }
+  }
+</style>
+
+<script>
+  function initHamburger() {
+    const hamburger = document.getElementById('hamburger');
+    const sidebar = document.getElementById('sidebar');
+    hamburger?.addEventListener('click', () => {
+      sidebar?.classList.toggle('open');
+    });
+  }
+  initHamburger();
+  document.addEventListener('astro:after-swap', initHamburger);
+</script>

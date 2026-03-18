@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+
+const lessons = [
+  { num: 1, title: "Course Introduction & Cybersecurity Basics", desc: "CIA triad, adversaries, attack vectors, and modern defenses." },
+  { num: 2, title: "Standards & Frameworks", desc: "ISO 27000, NIST CSF, CIS CSC, COBIT, and security management systems." },
+  { num: 3, title: "Incident Response Regulations", desc: "HIPAA, GLBA, PCI-DSS, GDPR, NERC-CIP, DFARS, and state laws." },
+  { num: 4, title: "Incident Response Process", desc: "The NIST incident response lifecycle and SANS six-phase model." },
+  { num: 5, title: "Log Management & Metadata", desc: "Log types, SIEM systems, HTTP/DNS metadata, and Netflow." },
+  { num: 6, title: "Incident Report Writing", desc: "Structure, audience, and best practices for IR reports." },
+  { num: 7, title: "Security Metrics, Base Rate & Made Up Numbers", desc: "ROSI, CVSS, the base rate fallacy, and meaningful metrics." },
+  { num: 8, title: "How the Internet Works", desc: "OSI model, IP, TCP/UDP, DNS, DHCP, routing protocols." },
+  { num: 9, title: "Network Analysis", desc: "Packet capture, taps, SPAN ports, Suricata, and SDN." },
+  { num: 10, title: "Network Security Tools", desc: "IDS/IPS, firewalls, segmentation, WAFs, and network architecture." },
+  { num: 11, title: "Law Enforcement & Computer Crime Laws", desc: "CFAA, law enforcement engagement, and legal considerations." },
+  { num: 12, title: "Endpoint Security", desc: "Linux/Windows hardening, access controls, firewalls, and patching." },
+  { num: 13, title: "Endpoint Forensics", desc: "Filesystem forensics, timeline analysis, Sysmon, and evidence recovery." },
+  { num: 14, title: "Breach Notification & Executive IR", desc: "Notification requirements, executive communication, and tabletop exercises." },
+  { num: 15, title: "Investigation Log", desc: "Documentation practices, evidence tracking, and investigation workflows." },
+  { num: 16, title: "Digital Evidence Handling", desc: "Chain of custody, forensic imaging, and evidence preservation." },
+  { num: 17, title: "Ransomware & Other Attacks", desc: "DoS/DDoS, SYN floods, DNS poisoning, social engineering, ransomware." },
+];
+---
+<BaseLayout title="Home">
+  <div class="home">
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="hero-badge">Georgia Institute of Technology</span>
+        <h1>PUBP 8803: Cyber Incident Response</h1>
+        <p class="hero-subtitle">
+          A comprehensive reference for Security Operations & Incident Response — from foundational
+          cybersecurity concepts through forensic evidence handling and real-world attack analysis.
+        </p>
+        <div class="hero-actions">
+          <a href={`${base}lessons/1/`} class="btn btn-primary">Start Lesson 1</a>
+          <a href={`${base}glossary/`} class="btn btn-secondary">Browse Glossary</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lessons-section">
+      <h2>Course Lessons</h2>
+      <div class="lessons-grid">
+        {lessons.map((l) => (
+          <a href={`${base}lessons/${l.num}/`} class="card lesson-card">
+            <span class="card-num">{l.num}</span>
+            <h3>{l.title}</h3>
+            <p>{l.desc}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="info-section">
+      <div class="info-grid">
+        <div class="card info-card">
+          <h3>Interactive Glossary</h3>
+          <p>60+ cybersecurity terms with inline tooltips throughout lessons and a searchable glossary page.</p>
+          <a href={`${base}glossary/`}>View Glossary &rarr;</a>
+        </div>
+        <div class="card info-card">
+          <h3>Resources & Tools</h3>
+          <p>SANS Incident Handler's Handbook summary, NIST publications, and tools referenced across the course.</p>
+          <a href={`${base}resources/`}>View Resources &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .home { padding-top: var(--header-height); }
+
+  .hero {
+    background: var(--color-navy);
+    color: #fff;
+    padding: 4em 2em;
+    text-align: center;
+  }
+  .hero-inner {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(179, 163, 105, 0.2);
+    color: var(--color-gold);
+    font-size: 0.85em;
+    font-weight: 600;
+    padding: 0.3em 1em;
+    border-radius: 20px;
+    margin-bottom: 1em;
+    border: 1px solid rgba(179, 163, 105, 0.4);
+  }
+  .hero h1 {
+    font-size: 2.4rem;
+    margin: 0.3em 0;
+    color: #fff;
+    border: none;
+  }
+  .hero-subtitle {
+    color: #bbb;
+    font-size: 1.1em;
+    line-height: 1.7;
+    margin-bottom: 1.5em;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1em;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.7em 1.8em;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    text-decoration: none;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .btn-primary {
+    background: var(--color-gold);
+    color: var(--color-navy);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-gold);
+    border: 2px solid var(--color-gold);
+  }
+  .btn-secondary:hover { color: var(--color-gold); }
+
+  .lessons-section, .info-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3em 2em;
+  }
+  .lessons-section h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 1.2em;
+  }
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2em;
+  }
+  .lesson-card {
+    text-decoration: none;
+    color: var(--color-text);
+    display: block;
+    position: relative;
+    padding-left: 3.5em;
+  }
+  .lesson-card h3 {
+    font-size: 1.05em;
+    margin: 0 0 0.3em;
+    color: var(--color-text);
+  }
+  .lesson-card p {
+    font-size: 0.88em;
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .card-num {
+    position: absolute;
+    left: 1em;
+    top: 1.3em;
+    background: var(--color-gold);
+    color: var(--color-navy);
+    font-weight: 800;
+    font-size: 0.85em;
+    width: 2em;
+    height: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2em;
+  }
+  .info-card h3 {
+    margin-top: 0;
+    font-size: 1.15em;
+  }
+  .info-card p {
+    font-size: 0.92em;
+    color: var(--color-text-secondary);
+  }
+  .info-card a {
+    font-weight: 600;
+    font-size: 0.9em;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 2.5em 1em; }
+    .hero h1 { font-size: 1.7rem; }
+    .lessons-grid { grid-template-columns: 1fr; }
+  }
+</style>
