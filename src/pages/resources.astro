@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GlossaryTooltip from '../components/GlossaryTooltip.astro';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const resourcesPath = join(process.cwd(), 'src', 'content', 'resources.md');
+const raw = readFileSync(resourcesPath, 'utf-8');
+
+// Parse frontmatter
+const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+const markdownContent = fmMatch ? fmMatch[2] : raw;
+
+// Extract headings for TOC
+const headingRegex = /^(#{2,3})\s+(.+)$/gm;
+const headings: { depth: number; slug: string; text: string }[] = [];
+let match;
+while ((match = headingRegex.exec(markdownContent)) !== null) {
+  const text = match[2].trim();
+  const slug = text.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
+  headings.push({ depth: match[1].length, slug, text });
+}
+
+const { renderMarkdown } = await import('../lib/markdown.ts');
+const html = renderMarkdown(markdownContent);
+---
+<BaseLayout title="Resources & References" description="Supplementary materials, key references, and tools for PUBP 8803 Cyber Incident Response.">
+  <div class="resources-page" style={`padding-top: var(--header-height);`}>
+    <div class="resources-container">
+      <article class="resources-body">
+        <Fragment set:html={html} />
+      </article>
+    </div>
+  </div>
+  <GlossaryTooltip />
+</BaseLayout>
+
+<style>
+  .resources-page { min-height: 100vh; }
+  .resources-container {
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+    padding: 2em 2em 4em;
+  }
+  @media (max-width: 600px) {
+    .resources-container { padding: 1.5em 1em 3em; }
+  }
+</style>

@@ -1,0 +1,118 @@
+---
+interface Props {
+  currentLesson?: number;
+}
+
+const { currentLesson } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const lessons = [
+  { num: 1, title: "Course Introduction & Cybersecurity Basics" },
+  { num: 2, title: "Standards & Frameworks" },
+  { num: 3, title: "Incident Response Regulations" },
+  { num: 4, title: "Incident Response Process" },
+  { num: 5, title: "Log Management & Metadata" },
+  { num: 6, title: "Incident Report Writing" },
+  { num: 7, title: "Security Metrics, Base Rate & Made Up Numbers" },
+  { num: 8, title: "How the Internet Works" },
+  { num: 9, title: "Network Analysis" },
+  { num: 10, title: "Network Security Tools" },
+  { num: 11, title: "Law Enforcement & Computer Crime Laws" },
+  { num: 12, title: "Endpoint Security" },
+  { num: 13, title: "Endpoint Forensics" },
+  { num: 14, title: "Breach Notification & Executive Incident Response" },
+  { num: 15, title: "Investigation Log" },
+  { num: 16, title: "Digital Evidence Handling" },
+  { num: 17, title: "Ransomware & Other Attacks" },
+];
+---
+<aside class="sidebar" id="sidebar">
+  <nav class="sidebar-nav" aria-label="Lesson navigation">
+    <h3 class="sidebar-heading">Lessons</h3>
+    <ul>
+      {lessons.map((l) => (
+        <li>
+          <a
+            href={`${base}lessons/${l.num}/`}
+            class:list={["sidebar-link", { active: currentLesson === l.num }]}
+          >
+            <span class="lesson-num">{l.num}</span>
+            <span class="lesson-title">{l.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</aside>
+
+<style>
+  .sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    background: var(--color-sidebar-bg);
+    border-right: 1px solid var(--color-border);
+    height: calc(100vh - var(--header-height));
+    position: sticky;
+    top: var(--header-height);
+    overflow-y: auto;
+    padding: 1em 0;
+    transition: transform 0.3s ease, background 0.2s;
+    scrollbar-width: thin;
+  }
+  .sidebar-heading {
+    padding: 0.5em 1.2em;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    border: none;
+    margin: 0;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0; }
+  .sidebar-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6em;
+    padding: 0.5em 1.2em;
+    color: var(--color-text-secondary);
+    font-size: 0.88em;
+    line-height: 1.4;
+    transition: background 0.15s, color 0.15s;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+  }
+  .sidebar-link:hover {
+    background: var(--color-bg-secondary);
+    color: var(--color-text);
+  }
+  .sidebar-link.active {
+    border-left-color: var(--color-gold);
+    background: var(--color-bg-secondary);
+    color: var(--color-sidebar-active);
+    font-weight: 600;
+  }
+  .lesson-num {
+    min-width: 1.6em;
+    font-weight: 600;
+    color: var(--color-gold);
+    font-size: 0.9em;
+  }
+  .lesson-title {
+    flex: 1;
+  }
+
+  @media (max-width: 900px) {
+    .sidebar {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      z-index: 90;
+      transform: translateX(-100%);
+      box-shadow: 4px 0 16px rgba(0,0,0,0.2);
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+  }
+</style>

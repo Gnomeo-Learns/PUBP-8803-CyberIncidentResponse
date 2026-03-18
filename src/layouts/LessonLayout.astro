@@ -1,0 +1,108 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import GlossaryTooltip from '../components/GlossaryTooltip.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  lesson: number;
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { title, description, lesson, headings } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const prevLesson = lesson > 1 ? lesson - 1 : null;
+const nextLesson = lesson < 17 ? lesson + 1 : null;
+---
+<BaseLayout title={`Lesson ${lesson}: ${title}`} description={description}>
+  <div class="page-wrapper">
+    <Sidebar currentLesson={lesson} />
+    <main class="main-content">
+      <div class="lesson-header">
+        <span class="lesson-label">Lesson {lesson}</span>
+        <h1>{title}</h1>
+        <p class="lesson-description">{description}</p>
+      </div>
+      <TableOfContents headings={headings} />
+      <article class="lesson-body">
+        <slot />
+      </article>
+      <nav class="lesson-nav" aria-label="Lesson navigation">
+        {prevLesson ? (
+          <a href={`${base}lessons/${prevLesson}/`} class="nav-link nav-prev">
+            <span class="nav-dir">&larr; Previous</span>
+            <span class="nav-title">Lesson {prevLesson}</span>
+          </a>
+        ) : <span />}
+        {nextLesson ? (
+          <a href={`${base}lessons/${nextLesson}/`} class="nav-link nav-next">
+            <span class="nav-dir">Next &rarr;</span>
+            <span class="nav-title">Lesson {nextLesson}</span>
+          </a>
+        ) : <span />}
+      </nav>
+    </main>
+  </div>
+  <GlossaryTooltip />
+</BaseLayout>
+
+<style>
+  .lesson-header {
+    margin-bottom: 1.5em;
+  }
+  .lesson-label {
+    display: inline-block;
+    background: var(--color-gold);
+    color: var(--color-navy);
+    font-size: 0.8em;
+    font-weight: 700;
+    padding: 0.2em 0.8em;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5em;
+  }
+  .lesson-header h1 {
+    margin-top: 0.3em;
+    font-size: 2rem;
+  }
+  .lesson-description {
+    color: var(--color-text-secondary);
+    font-size: 1.05em;
+    margin-top: 0.3em;
+  }
+  .lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3em;
+    padding-top: 1.5em;
+    border-top: 1px solid var(--color-border);
+    gap: 1em;
+  }
+  .nav-link {
+    display: flex;
+    flex-direction: column;
+    padding: 0.8em 1.2em;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    min-width: 140px;
+  }
+  .nav-link:hover {
+    border-color: var(--color-gold);
+    background: var(--color-bg-secondary);
+  }
+  .nav-next { text-align: right; margin-left: auto; }
+  .nav-dir {
+    font-size: 0.8em;
+    color: var(--color-gold);
+    font-weight: 600;
+  }
+  .nav-title {
+    font-size: 0.9em;
+    color: var(--color-text-secondary);
+  }
+</style>

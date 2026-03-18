@@ -1,0 +1,604 @@
+[
+  {
+    "id": "ALE",
+    "term": "ALE",
+    "fullName": "Annual Loss Expectancy",
+    "definition": "The expected monetary loss from a specific risk over a one-year period. Calculated as Total Loss Expectancy (TLE) multiplied by the annual probability of occurrence. Used in ROSI calculations to justify security investments.",
+    "lessons": [7]
+  },
+  {
+    "id": "ARP",
+    "term": "ARP",
+    "fullName": "Address Resolution Protocol",
+    "definition": "A network protocol used to map IP addresses (Layer 3) to MAC addresses (Layer 2) on a local network. ARP is unauthenticated by design, making it vulnerable to spoofing attacks where an attacker claims a false IP-to-MAC mapping.",
+    "lessons": [8, 17]
+  },
+  {
+    "id": "ASCII",
+    "term": "ASCII",
+    "fullName": "American Standard Code for Information Interchange",
+    "definition": "A character encoding standard that assigns numerical values to letters, digits, and symbols. Used at the Presentation Layer (Layer 6) of the OSI model for text encoding.",
+    "lessons": [8]
+  },
+  {
+    "id": "BASE_RATE_FALLACY",
+    "term": "Base Rate Fallacy",
+    "fullName": null,
+    "definition": "A statistical error where the overall prevalence (base rate) of a condition is ignored when evaluating the significance of a positive result. In security, even a low false positive rate (e.g., 5%) can overwhelm true positives when the base rate of actual attacks is very small, causing most alerts to be false alarms.",
+    "lessons": [7, 10]
+  },
+  {
+    "id": "BGP",
+    "term": "BGP",
+    "fullName": "Border Gateway Protocol",
+    "definition": "The primary routing protocol used to exchange routing information between autonomous systems (large networks) on the internet. BGP determines the best path for data to travel across the internet's interconnected networks.",
+    "lessons": [8]
+  },
+  {
+    "id": "BOTNET",
+    "term": "Botnet",
+    "fullName": null,
+    "definition": "A network of compromised computers (bots or zombies) controlled by an attacker, typically used to launch Distributed Denial of Service (DDoS) attacks, send spam, or perform other malicious activities at scale. Botnets can contain thousands to millions of infected machines.",
+    "lessons": [1, 4, 17]
+  },
+  {
+    "id": "CFAA",
+    "term": "CFAA",
+    "fullName": "Computer Fraud and Abuse Act",
+    "definition": "The primary U.S. federal law governing computer crime, enacted in 1984. Prohibits accessing a computer without authorization or in excess of authorization, and covers computer espionage, trespassing, fraud, and damage. The first conviction under the CFAA was Robert Morris for releasing the Morris Worm in 1988.",
+    "lessons": [11]
+  },
+  {
+    "id": "CHAIN_OF_CUSTODY",
+    "term": "Chain of Custody",
+    "fullName": null,
+    "definition": "The documented, unbroken trail showing the collection, transfer, control, analysis, and disposition of physical or digital evidence. Maintaining chain of custody ensures evidence integrity and admissibility in legal proceedings. Every person who handles evidence must be recorded.",
+    "lessons": [15, 16]
+  },
+  {
+    "id": "CIA_TRIAD",
+    "term": "CIA Triad",
+    "fullName": "Confidentiality, Integrity, Availability",
+    "definition": "The three core principles of information security. Confidentiality ensures only authorized access to data; Integrity ensures data has not been improperly modified; Availability ensures data and systems are accessible when needed by authorized users.",
+    "lessons": [1]
+  },
+  {
+    "id": "CIS_CSC",
+    "term": "CIS CSC",
+    "fullName": "CIS Critical Security Controls",
+    "definition": "An open set of 20 prioritized security controls developed by the SANS Institute and Center for Internet Security. Ordered by importance and organizational maturity required, with the first six considered 'Basic' controls. Particularly well-suited for organizations beginning their security journey.",
+    "lessons": [2]
+  },
+  {
+    "id": "COBIT",
+    "term": "COBIT",
+    "fullName": "Control Objectives for Information and Related Technology",
+    "definition": "A closed framework published by ISACA designed to evaluate IT effectiveness and efficiency. Originally created for financial organizations and commonly used for Sarbanes-Oxley (SOX) compliance. Less comprehensive than NIST or ISO for security controls but widely recognized by financial auditors.",
+    "lessons": [2]
+  },
+  {
+    "id": "CUI",
+    "term": "CUI",
+    "fullName": "Controlled Unclassified Information",
+    "definition": "Information that requires safeguarding or dissemination controls pursuant to and consistent with applicable law, regulations, and government-wide policies but is not classified. Organizations handling CUI for the U.S. Department of Defense must comply with NIST 800-171 under DFARS 252.204-7012.",
+    "lessons": [2, 3]
+  },
+  {
+    "id": "CVSS",
+    "term": "CVSS",
+    "fullName": "Common Vulnerability Scoring System",
+    "definition": "An open framework for communicating the characteristics and severity of software vulnerabilities. CVSS scores range from 0.0 to 10.0, with 10.0 being the most severe. Used to prioritize vulnerability remediation efforts.",
+    "lessons": [7]
+  },
+  {
+    "id": "DAC",
+    "term": "DAC",
+    "fullName": "Discretionary Access Control",
+    "definition": "An access control model where the owner of a resource determines who can access it. Standard Linux file permissions (user/group/other with read/write/execute) are an example of DAC. Contrasts with Mandatory Access Control (MAC) where the system enforces access policies.",
+    "lessons": [12]
+  },
+  {
+    "id": "DDOS",
+    "term": "DDoS",
+    "fullName": "Distributed Denial of Service",
+    "definition": "A Denial of Service attack launched from many source machines simultaneously, typically using a botnet. DDoS attacks are cheap to launch but can be expensive to mitigate, often requiring upstream filtering services or content delivery networks.",
+    "lessons": [1, 17]
+  },
+  {
+    "id": "DEFENSE_IN_DEPTH",
+    "term": "Defense in Depth",
+    "fullName": null,
+    "definition": "A security strategy that deploys multiple layers of overlapping security controls so that if one layer fails, others still protect the environment. Includes network defenses, endpoint defenses, access controls, monitoring, and physical security working in concert.",
+    "lessons": [1, 10]
+  },
+  {
+    "id": "DFARS",
+    "term": "DFARS",
+    "fullName": "Defense Federal Acquisition Regulation Supplement",
+    "definition": "A supplement to the Federal Acquisition Regulation (FAR) specific to the Department of Defense. DFARS 252.204-7012 requires defense contractors handling CUI to implement NIST 800-171 security controls and report cyber incidents to DoD within 72 hours.",
+    "lessons": [3, 14]
+  },
+  {
+    "id": "DHCP",
+    "term": "DHCP",
+    "fullName": "Dynamic Host Configuration Protocol",
+    "definition": "A network protocol that automatically assigns IP addresses and other network configuration parameters (DNS servers, default gateway, subnet mask) to devices on a network. Eliminates the need for manual IP address configuration.",
+    "lessons": [8]
+  },
+  {
+    "id": "DISA_STIG",
+    "term": "DISA STIG",
+    "fullName": "Defense Information Systems Agency Secure Technical Implementation Guide",
+    "definition": "Configuration standards published by DISA that provide technical guidance for locking down systems. STIGs exist for operating systems, applications, network devices, and more. They represent rigorous security baselines used by the U.S. Department of Defense.",
+    "lessons": [12]
+  },
+  {
+    "id": "DMZ",
+    "term": "DMZ",
+    "fullName": "Demilitarized Zone",
+    "definition": "A network segment that sits between an organization's internal network and the internet, hosting public-facing services (web servers, email gateways) while providing an additional layer of security between those services and the internal network.",
+    "lessons": [10]
+  },
+  {
+    "id": "DNS",
+    "term": "DNS",
+    "fullName": "Domain Name System",
+    "definition": "The hierarchical naming system that translates human-readable domain names (like www.gatech.edu) into numerical IP addresses. DNS is fundamental to internet communication and a frequent target of attacks including cache poisoning and the Kaminsky attack.",
+    "lessons": [5, 8, 17]
+  },
+  {
+    "id": "DNS_CACHE_POISONING",
+    "term": "DNS Cache Poisoning",
+    "fullName": null,
+    "definition": "An attack where false DNS records are inserted into a DNS server's cache, causing it to return incorrect IP addresses for domain names. This redirects users to attacker-controlled servers. Traditional cache poisoning is difficult because the attacker must guess the query ID and respond faster than the legitimate DNS server.",
+    "lessons": [17]
+  },
+  {
+    "id": "DOS",
+    "term": "DoS",
+    "fullName": "Denial of Service",
+    "definition": "An attack that aims to make a system, service, or network unavailable to legitimate users by overwhelming it with traffic (volumetric) or exploiting application-level flaws. When launched from multiple sources, it becomes a Distributed Denial of Service (DDoS) attack.",
+    "lessons": [1, 17]
+  },
+  {
+    "id": "ES_ISAC",
+    "term": "ES-ISAC",
+    "fullName": "Electricity Sector Information Sharing and Analysis Center",
+    "definition": "The sector-specific ISAC for the electricity industry, serving as the primary information sharing hub for cyber and physical security threats to the North American electric grid. NERC-CIP requires reporting Reportable Cyber Security Incidents to the ES-ISAC within one hour.",
+    "lessons": [3]
+  },
+  {
+    "id": "FIREWALL",
+    "term": "Firewall",
+    "fullName": null,
+    "definition": "A network security device that monitors and filters incoming and outgoing network traffic based on defined rules. Types include packet filters (simplest, stateless), stateful firewalls (track connection state), and next-generation/application firewalls (inspect application-layer data and support user-aware policies).",
+    "lessons": [1, 4, 5, 10, 12, 16]
+  },
+  {
+    "id": "FISMA",
+    "term": "FISMA",
+    "fullName": "Federal Information Security Management Act",
+    "definition": "U.S. federal law requiring federal agencies to develop, document, and implement programs to protect their information systems. FISMA compliance is measured against NIST 800-53 security controls.",
+    "lessons": [2]
+  },
+  {
+    "id": "GDPR",
+    "term": "GDPR",
+    "fullName": "General Data Protection Regulation",
+    "definition": "European Union regulation governing the protection of personal data, effective May 25, 2018. Notable for its extraterritorial reach (applies to any entity processing EU residents' data), 72-hour breach notification requirement, and significant penalties (up to 4% of global annual revenue).",
+    "lessons": [3, 14]
+  },
+  {
+    "id": "GLBA",
+    "term": "GLBA",
+    "fullName": "Gramm-Leach-Bliley Act",
+    "definition": "U.S. federal law enacted in 1999 that requires financial institutions to explain their information-sharing practices and safeguard sensitive customer data. GLBA requires notification to the primary federal regulator as soon as possible following a breach.",
+    "lessons": [3, 14]
+  },
+  {
+    "id": "HHS",
+    "term": "HHS",
+    "fullName": "U.S. Department of Health and Human Services",
+    "definition": "The federal department responsible for protecting health and providing essential human services. HHS enforces HIPAA regulations and operates the breach notification portal where covered entities must report breaches of protected health information.",
+    "lessons": [3]
+  },
+  {
+    "id": "HIPAA",
+    "term": "HIPAA",
+    "fullName": "Health Insurance Portability and Accountability Act",
+    "definition": "U.S. federal law enacted in 1996 that establishes national standards for protecting sensitive patient health information. The Breach Notification Rule requires notification within 60 days of discovering a breach of unsecured protected health information (PHI).",
+    "lessons": [3, 14]
+  },
+  {
+    "id": "HIPS",
+    "term": "HIPS",
+    "fullName": "Host-based Intrusion Prevention System",
+    "definition": "Security software installed on individual endpoints that monitors system activity and can block suspicious behavior. HIPS operates at the host level, complementing network-based IDS/IPS by detecting threats that reach the endpoint.",
+    "lessons": [5]
+  },
+  {
+    "id": "HITECH",
+    "term": "HITECH",
+    "fullName": "Health Information Technology for Economic and Clinical Health Act",
+    "definition": "U.S. federal law that extended HIPAA's privacy and security requirements to Business Associates (third parties handling health data) and strengthened enforcement with increased penalties for non-compliance.",
+    "lessons": [3]
+  },
+  {
+    "id": "HTTP",
+    "term": "HTTP",
+    "fullName": "Hypertext Transfer Protocol",
+    "definition": "The application-layer protocol used for communication between web browsers and web servers. HTTP operates at Layer 7 of the OSI model and uses TCP as its transport protocol. HTTP metadata (URLs, methods, status codes) is valuable for security investigations.",
+    "lessons": [5, 8]
+  },
+  {
+    "id": "IDS",
+    "term": "IDS",
+    "fullName": "Intrusion Detection System",
+    "definition": "A network security tool that monitors traffic for malicious activity or policy violations and generates alerts. Unlike an IPS, an IDS only detects and reports — it does not block traffic. Can be anomaly-based (detecting deviations from normal behavior) or signature-based (matching against known patterns).",
+    "lessons": [1, 4, 5, 10, 16]
+  },
+  {
+    "id": "IOT",
+    "term": "IoT",
+    "fullName": "Internet of Things",
+    "definition": "Network-connected devices beyond traditional computers — printers, cameras, sensors, smart appliances, HVAC systems, etc. IoT devices are frequently insecure by design (weak default credentials, infrequent patching, limited security features) and should be segmented from critical network resources.",
+    "lessons": [10]
+  },
+  {
+    "id": "IP",
+    "term": "IP",
+    "fullName": "Internet Protocol",
+    "definition": "The principal network-layer (Layer 3) protocol responsible for addressing and routing packets across networks. Every device on the internet has an IP address (IPv4: 32-bit, e.g., 192.168.1.1; IPv6: 128-bit). The IP header contains source and destination addresses used by routers to forward packets.",
+    "lessons": [8]
+  },
+  {
+    "id": "IPS",
+    "term": "IPS",
+    "fullName": "Intrusion Prevention System",
+    "definition": "A network security tool that monitors traffic and actively blocks detected threats, unlike an IDS which only alerts. IPS sits inline with network traffic and can drop, reject, or modify malicious packets in real-time. Some next-generation firewalls include IPS functionality.",
+    "lessons": [1, 4, 10, 16]
+  },
+  {
+    "id": "IR",
+    "term": "IR",
+    "fullName": "Incident Response",
+    "definition": "The organized approach to detecting, analyzing, containing, eradicating, and recovering from security incidents. The NIST incident response lifecycle consists of four phases: Preparation; Detection & Analysis; Containment, Eradication & Recovery; and Post-Incident Activity.",
+    "lessons": [1, 2, 3, 4, 5, 6, 11, 12, 14, 17]
+  },
+  {
+    "id": "ISAC",
+    "term": "ISAC",
+    "fullName": "Information Sharing and Analysis Center",
+    "definition": "Sector-specific organizations that provide a central resource for gathering information on cyber threats and facilitating information sharing between private-sector and government entities. Examples include ES-ISAC (electricity), FS-ISAC (financial services), and H-ISAC (health).",
+    "lessons": [4]
+  },
+  {
+    "id": "ISACA",
+    "term": "ISACA",
+    "fullName": "Information Systems Audit and Control Association",
+    "definition": "An international professional association focused on IT governance, control, audit, and security. ISACA publishes the COBIT framework and offers certifications including CISA (Certified Information Systems Auditor) and CISM (Certified Information Security Manager).",
+    "lessons": [2]
+  },
+  {
+    "id": "ISMS",
+    "term": "ISMS",
+    "fullName": "Information Security Management System",
+    "definition": "A systematic approach to managing sensitive information through a system of policies, processes, and controls. An ISMS may be based on a framework like ISO 27000 but is tailored to the specific organization. Only the most mature organizations achieve a fully functioning ISMS.",
+    "lessons": [2]
+  },
+  {
+    "id": "ISO_27000",
+    "term": "ISO 27000",
+    "fullName": "ISO/IEC 27000 Family of Standards",
+    "definition": "A family of international standards for information security management published by the International Standards Organization. ISO 27001 provides the certification standard for an organization's ISMS. Widely recognized internationally, making it popular among cloud providers and multinational organizations.",
+    "lessons": [2]
+  },
+  {
+    "id": "KAMINSKY",
+    "term": "Kaminsky Attack",
+    "fullName": null,
+    "definition": "A DNS cache poisoning technique discovered by Dan Kaminsky in 2008 that bypasses traditional caching defenses by querying random nonexistent subdomains, giving the attacker unlimited fresh attempts to inject false NS records. Prompted an industry-wide coordinated DNS patch.",
+    "lessons": [17]
+  },
+  {
+    "id": "MAC",
+    "term": "MAC Address",
+    "fullName": "Media Access Control Address",
+    "definition": "A unique hardware identifier assigned to network interface cards (NICs). MAC addresses operate at Layer 2 (Data Link) of the OSI model and are used for communication within a local network segment. ARP translates between IP addresses and MAC addresses.",
+    "lessons": [8]
+  },
+  {
+    "id": "MAC_ACCESS",
+    "term": "MAC",
+    "fullName": "Mandatory Access Control",
+    "definition": "An access control model where the operating system enforces access policies that cannot be overridden by users or applications. Linux implementations include AppArmor (simpler, defines application permissions) and SELinux (more expressive, defines valid process states and transitions).",
+    "lessons": [12]
+  },
+  {
+    "id": "MALWARE",
+    "term": "Malware",
+    "fullName": "Malicious Software",
+    "definition": "Any software intentionally designed to cause damage, gain unauthorized access, or disrupt systems. Includes viruses, worms, trojans, ransomware, spyware, adware, and rootkits. Malware may persist through auto-start mechanisms, scheduled tasks, or kernel-level modifications.",
+    "lessons": [1, 4, 12, 13]
+  },
+  {
+    "id": "MFT",
+    "term": "MFT",
+    "fullName": "Master File Table",
+    "definition": "The primary data structure in NTFS (Windows filesystem) that stores metadata about every file and directory on the volume. The MFT contains timestamps, file sizes, permissions, and pointers to file data. Forensic analysis of the MFT reveals file creation, modification, and deletion history.",
+    "lessons": [13]
+  },
+  {
+    "id": "MITRE",
+    "term": "MITRE",
+    "fullName": "The MITRE Corporation",
+    "definition": "A U.S. federally funded research and development organization that manages FFRDCs (Federally Funded Research and Development Centers). In cybersecurity, MITRE is known for the ATT&CK framework, the CVE program, and the SOC best practices report.",
+    "lessons": [2, 17]
+  },
+  {
+    "id": "MITRE_ATTACK",
+    "term": "MITRE ATT&CK",
+    "fullName": "MITRE Adversarial Tactics, Techniques & Common Knowledge",
+    "definition": "A comprehensive knowledge base and framework of adversary tactics, techniques, and procedures (TTPs) based on real-world observations. Organized into a matrix covering the full attack lifecycle from initial access to impact. Used to map threats, identify detection gaps, and prioritize defenses.",
+    "lessons": [17]
+  },
+  {
+    "id": "NERC_CIP",
+    "term": "NERC-CIP",
+    "fullName": "North American Electric Reliability Corporation – Critical Infrastructure Protection",
+    "definition": "A set of mandatory cybersecurity standards for electric utilities in North America. NERC-CIP has the most aggressive breach notification timeline of any major regulation — initial notification to the ES-ISAC must not exceed one hour from the determination of a Reportable Cyber Security Incident.",
+    "lessons": [3, 14]
+  },
+  {
+    "id": "NETFLOW",
+    "term": "Netflow",
+    "fullName": null,
+    "definition": "A network protocol and data format that summarizes Layer 3/4 network traffic into flow records. Each record captures source/destination IPs, ports, protocol, byte/packet counts, TCP flags, and timestamps — like a phone bill for network traffic. Useful for verifying connections, measuring data transfer volumes, and scoping incidents.",
+    "lessons": [5, 9, 16]
+  },
+  {
+    "id": "NIST",
+    "term": "NIST",
+    "fullName": "National Institute of Standards and Technology",
+    "definition": "A U.S. federal agency within the Department of Commerce responsible for developing measurement standards, technology, and cybersecurity guidelines. NIST publishes the Cybersecurity Framework, the 800 series of security standards, and provides authoritative definitions for cybersecurity terminology.",
+    "lessons": [1, 2, 4, 16]
+  },
+  {
+    "id": "NIST_800_53",
+    "term": "NIST 800-53",
+    "fullName": null,
+    "definition": "NIST Special Publication 800-53: Security and Privacy Controls for Federal Information Systems. Provides a comprehensive catalog of security controls that form the basis of the NIST Cybersecurity Framework and FISMA compliance.",
+    "lessons": [2]
+  },
+  {
+    "id": "NIST_800_61",
+    "term": "NIST 800-61",
+    "fullName": null,
+    "definition": "NIST Special Publication 800-61: Computer Security Incident Handling Guide. The primary reference standard for incident response used in this course. Defines the four-phase IR lifecycle: Preparation; Detection & Analysis; Containment, Eradication & Recovery; Post-Incident Activity.",
+    "lessons": [2, 4]
+  },
+  {
+    "id": "NIST_800_88",
+    "term": "NIST 800-88",
+    "fullName": null,
+    "definition": "NIST Special Publication 800-88: Guidelines for Media Sanitization. Provides guidance on how to properly destroy data on storage media to prevent unauthorized recovery, covering methods from clearing (logical overwriting) to purging (cryptographic erasure) to destruction (physical).",
+    "lessons": [2]
+  },
+  {
+    "id": "NIST_800_171",
+    "term": "NIST 800-171",
+    "fullName": null,
+    "definition": "NIST Special Publication 800-171: Protecting Controlled Unclassified Information in Nonfederal Systems. Required by DFARS 252.204-7012 for defense contractors handling CUI. Contains 110 security requirements across 14 families.",
+    "lessons": [2, 3]
+  },
+  {
+    "id": "NIST_CSF",
+    "term": "NIST CSF",
+    "fullName": "NIST Cybersecurity Framework",
+    "definition": "An open, voluntary framework developed by NIST to help organizations manage cybersecurity risk. Organized around five Core Functions — Identify, Protect, Detect, Respond, Recover — which map naturally to the incident response lifecycle. Widely adopted across government and private sectors.",
+    "lessons": [2]
+  },
+  {
+    "id": "OSI",
+    "term": "OSI Model",
+    "fullName": "Open Systems Interconnection Model",
+    "definition": "A conceptual framework that divides network communication into seven layers: Physical (1), Data Link (2), Network (3), Transport (4), Session (5), Presentation (6), and Application (7). Each layer handles a specific aspect of communication, from electrical signals to application-level protocols.",
+    "lessons": [8]
+  },
+  {
+    "id": "OSPF",
+    "term": "OSPF",
+    "fullName": "Open Shortest Path First",
+    "definition": "An interior gateway routing protocol that uses link-state routing algorithms to find the best path for data within a single autonomous system. OSPF routers share information about their directly connected links to build a complete map of the network topology.",
+    "lessons": [8]
+  },
+  {
+    "id": "OWASP",
+    "term": "OWASP",
+    "fullName": "Open Worldwide Application Security Project",
+    "definition": "A nonprofit foundation that produces tools, documentation, and standards for web application security. Best known for the OWASP Top 10 — a regularly updated list of the most critical web application security risks including injection, broken authentication, and cross-site scripting.",
+    "lessons": [10, 17]
+  },
+  {
+    "id": "PCI_DSS",
+    "term": "PCI-DSS",
+    "fullName": "Payment Card Industry Data Security Standard",
+    "definition": "An industry security standard for organizations that handle payment card data, first published in 2004. Not a government law but enforced through contractual relationships with card brands. Requires maintaining an incident response plan with specific elements including payment brand notification procedures.",
+    "lessons": [3, 14]
+  },
+  {
+    "id": "PHI",
+    "term": "PHI",
+    "fullName": "Protected Health Information",
+    "definition": "Any individually identifiable health information held or transmitted by a HIPAA-covered entity or business associate. Includes demographic data, medical histories, test results, insurance information, and any other information that can be used to identify a patient. Breaches of unsecured PHI trigger HIPAA notification requirements.",
+    "lessons": [3]
+  },
+  {
+    "id": "PHISHING",
+    "term": "Phishing",
+    "fullName": null,
+    "definition": "A social engineering attack that uses fraudulent communications (typically email) designed to trick recipients into revealing sensitive information, clicking malicious links, or opening malware attachments. Spear phishing targets specific individuals with personalized content to increase believability.",
+    "lessons": [1, 12, 17]
+  },
+  {
+    "id": "QUIC",
+    "term": "QUIC",
+    "fullName": null,
+    "definition": "A transport-layer protocol developed by Google and standardized by the IETF, used as the basis for HTTP/3. QUIC runs over UDP and provides the reliability of TCP with reduced latency by eliminating the separate TCP handshake and integrating TLS encryption into the connection setup.",
+    "lessons": [8]
+  },
+  {
+    "id": "RANSOMWARE",
+    "term": "Ransomware",
+    "fullName": null,
+    "definition": "Malware that encrypts a victim's files and demands payment (usually cryptocurrency) for the decryption key. Notable examples include WannaCry (2017, exploited EternalBlue SMB vulnerability) and NotPetya (2017, disguised as ransomware but actually designed for irreversible destruction, causing an estimated $10 billion in damages).",
+    "lessons": [17]
+  },
+  {
+    "id": "ROSI",
+    "term": "ROSI",
+    "fullName": "Return on Security Investment",
+    "definition": "A financial metric for evaluating security investments. ROSI = Loss Reduction - Cost, where Loss Reduction = ALE - Residual Risk. While the formula is precise, ROSI calculations depend on estimated probabilities and effectiveness values, making them inherently uncertain.",
+    "lessons": [7]
+  },
+  {
+    "id": "SDN",
+    "term": "SDN",
+    "fullName": "Software Defined Networking",
+    "definition": "An approach to networking that separates the control plane (decision-making about where traffic goes) from the data plane (actual packet forwarding). SDN enables programmatic, dynamic network configuration and monitoring, allowing greater flexibility than traditional hardware-based networking.",
+    "lessons": [9]
+  },
+  {
+    "id": "SELINUX",
+    "term": "SELinux",
+    "fullName": "Security-Enhanced Linux",
+    "definition": "A Mandatory Access Control (MAC) implementation for Linux, originally developed by the NSA. SELinux defines valid process states and transitions, providing more expressive security policies than AppArmor but with significantly greater complexity to configure and maintain.",
+    "lessons": [12]
+  },
+  {
+    "id": "SIEM",
+    "term": "SIEM",
+    "fullName": "Security Information and Event Management",
+    "definition": "A system that aggregates logs from across an organization's environment, correlates events to detect threats, generates alerts, and provides dashboards for security analysts. Think of a SIEM as the 'nervous system' of a Security Operations Center. Common products include Splunk, Elastic/ELK, Exabeam, SumoLogic, and Graylog.",
+    "lessons": [1, 4, 5]
+  },
+  {
+    "id": "SNORT",
+    "term": "Snort",
+    "fullName": null,
+    "definition": "An open-source, signature-based network intrusion detection and prevention system. Snort analyzes network traffic in real-time and compares it against a database of known attack signatures. One of the most widely deployed IDS/IPS tools.",
+    "lessons": [10]
+  },
+  {
+    "id": "SOC",
+    "term": "SOC",
+    "fullName": "Security Operations Center",
+    "definition": "A centralized facility or team responsible for monitoring, detecting, analyzing, and responding to cybersecurity incidents. The SOC serves as the hub for an organization's security monitoring and incident response activities, typically staffed 24/7 for critical environments.",
+    "lessons": [2]
+  },
+  {
+    "id": "SOX",
+    "term": "SOX",
+    "fullName": "Sarbanes-Oxley Act",
+    "definition": "U.S. federal law enacted in 2002 requiring public companies to implement internal controls over financial reporting. IT controls and cybersecurity are relevant because financial systems depend on IT infrastructure. COBIT is frequently used to establish SOX compliance for IT controls.",
+    "lessons": [2]
+  },
+  {
+    "id": "SPAN",
+    "term": "SPAN Port",
+    "fullName": "Switched Port Analyzer",
+    "definition": "A feature on network switches that copies traffic from one or more source ports to a designated monitoring port. More flexible than network taps (can select specific traffic to mirror) but may provide an incomplete view of network traffic, especially under heavy load.",
+    "lessons": [9]
+  },
+  {
+    "id": "SQL_INJECTION",
+    "term": "SQL Injection",
+    "fullName": null,
+    "definition": "A web application vulnerability where an attacker inserts malicious SQL code into input fields, allowing them to read, modify, or delete database contents, bypass authentication, or execute commands on the database server. One of the OWASP Top 10 vulnerabilities, preventable through parameterized queries and input validation.",
+    "lessons": [1, 10]
+  },
+  {
+    "id": "SSH",
+    "term": "SSH",
+    "fullName": "Secure Shell",
+    "definition": "A cryptographic network protocol for secure remote command-line access and file transfer. SSH is generally very secure but allows poor configuration choices. Best practices include disabling password authentication (use keys), disabling direct root login, limiting source IPs, and using fail2ban.",
+    "lessons": [12]
+  },
+  {
+    "id": "SURICATA",
+    "term": "Suricata",
+    "fullName": null,
+    "definition": "An open-source network threat detection engine capable of intrusion detection (IDS), intrusion prevention (IPS), network security monitoring, and full packet capture. Suricata can also parse application-layer protocols into structured metadata, making it useful for both alerting and forensic analysis.",
+    "lessons": [9, 10]
+  },
+  {
+    "id": "SYN_COOKIES",
+    "term": "SYN Cookies",
+    "fullName": null,
+    "definition": "A technique to mitigate SYN flood attacks. Instead of allocating resources for each incoming SYN packet, the server encodes connection state information in the SYN-ACK sequence number. Resources are only allocated when the final ACK of the three-way handshake is received, preventing half-open connections from consuming server resources.",
+    "lessons": [17]
+  },
+  {
+    "id": "SYN_FLOOD",
+    "term": "SYN Flood",
+    "fullName": null,
+    "definition": "A Denial of Service attack that exploits the TCP three-way handshake by sending massive numbers of SYN (connection request) packets without completing the handshake. The victim server's connection table fills with half-open connections, preventing legitimate users from connecting.",
+    "lessons": [17]
+  },
+  {
+    "id": "SYSINTERNALS",
+    "term": "Sysinternals",
+    "fullName": null,
+    "definition": "A suite of system utilities published by Microsoft, originally created by Mark Russinovich and Bryce Cogswell. Includes Autoruns (identifies auto-start programs), Process Explorer (detailed process monitoring), Sysmon (system activity logging), and many other tools essential for Windows incident response and forensics.",
+    "lessons": [12, 13]
+  },
+  {
+    "id": "SYSMON",
+    "term": "Sysmon",
+    "fullName": "System Monitor",
+    "definition": "A Windows system service from the Sysinternals suite that monitors and logs system activity — process creations, network connections, file creation time changes, and more. Sysmon provides much more detailed telemetry than standard Windows event logging and is essential for detecting malware and understanding attacker activity.",
+    "lessons": [13]
+  },
+  {
+    "id": "TCP",
+    "term": "TCP",
+    "fullName": "Transmission Control Protocol",
+    "definition": "A connection-oriented transport-layer protocol (Layer 4) that provides reliable, ordered delivery of data. TCP uses a three-way handshake (SYN, SYN-ACK, ACK) to establish connections and sequence/acknowledgment numbers to track data. Used by HTTP, SSH, and many other application protocols.",
+    "lessons": [8, 17]
+  },
+  {
+    "id": "TLE",
+    "term": "TLE",
+    "fullName": "Total Loss Expectancy",
+    "definition": "The total expected financial impact if a specific risk is realized (i.e., if the 'bad thing' happens). Used in ROSI calculations: TLE is multiplied by the probability of annual occurrence to derive the Annual Loss Expectancy (ALE).",
+    "lessons": [7]
+  },
+  {
+    "id": "TTL",
+    "term": "TTL",
+    "fullName": "Time to Live",
+    "definition": "In IP networking, a field in the IP header that limits a packet's lifetime by specifying the maximum number of router hops. Each router decrements the TTL by one; when it reaches zero, the packet is discarded. In DNS, TTL specifies how long a DNS record should be cached before re-querying.",
+    "lessons": [8]
+  },
+  {
+    "id": "UDP",
+    "term": "UDP",
+    "fullName": "User Datagram Protocol",
+    "definition": "A connectionless transport-layer protocol (Layer 4) that sends data without establishing a connection or guaranteeing delivery. UDP is lightweight and fast, making it suitable for DNS queries, streaming, and gaming. Its lack of a handshake makes it vulnerable to source IP spoofing, which is exploited in UDP amplification DDoS attacks.",
+    "lessons": [8, 17]
+  },
+  {
+    "id": "VLAN",
+    "term": "VLAN",
+    "fullName": "Virtual Local Area Network",
+    "definition": "A logical network segmentation technology (IEEE 802.1Q) that allows a single physical network switch to function as multiple separate networks. VLANs add a tag to Ethernet frames to identify which virtual network a packet belongs to, enabling Layer 2 segmentation without additional physical hardware.",
+    "lessons": [10]
+  },
+  {
+    "id": "WAF",
+    "term": "WAF",
+    "fullName": "Web Application Firewall",
+    "definition": "A specialized firewall that operates at the application layer (Layer 7) to protect web applications. WAFs inspect HTTP/HTTPS traffic, block common web attacks like SQL injection and XSS, and can virtually patch known vulnerabilities. Configuration modes include learn mode (baseline normal behavior) and training mode (explicitly define expected behavior).",
+    "lessons": [1, 7, 10]
+  }
+]

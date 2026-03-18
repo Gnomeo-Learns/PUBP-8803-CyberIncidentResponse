@@ -1,0 +1,47 @@
+---
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { headings } = Astro.props;
+const tocItems = headings.filter(h => h.depth === 2 || h.depth === 3);
+---
+{tocItems.length > 0 && (
+  <nav class="toc" aria-label="Table of contents">
+    <h4 class="toc-heading">On This Page</h4>
+    <ul>
+      {tocItems.map((h) => (
+        <li class:list={[{ "toc-h3": h.depth === 3 }]}>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .toc {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1em 1.2em;
+    margin-bottom: 2em;
+  }
+  .toc-heading {
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin: 0 0 0.6em 0;
+    border: none;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0.2em 0; }
+  .toc-h3 { padding-left: 1.2em; }
+  a {
+    color: var(--color-text-secondary);
+    font-size: 0.88em;
+    line-height: 1.6;
+    transition: color 0.15s;
+  }
+  a:hover { color: var(--color-gold); }
+</style>
